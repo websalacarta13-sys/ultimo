@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uztarri Jatetxea | Lezo - Gastronomia Tradizionala</title>
+    <meta name="description" content="Uztarri Jatetxea Lezon. Gastronomia tradizionala, pintxoak eta menua. 25 urte baino gehiago kalitatea eskaintzen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a2f;
+            --primary-light: #2d5a4a;
+            --accent: #c9a227;
+            --accent-light: #e0b840;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 999;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            padding: 5px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🍽️";
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(26,58,47,0.85), rgba(26,58,47,0.7)), 
+                        url('https://lezokoak.eus/wp-content/uploads/2022/03/Restaurante-Uztarri-Lezo-Gipuzkoa-Galeria-8-1030x549-1-600x400_c.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(201,162,39,0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201,162,39,0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Specialties Section */
+        .specialties {
+            background: var(--bg);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .specialty-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .specialty-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .specialty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .specialty-card:hover .specialty-image img {
+            transform: scale(1.1);
+        }
+
+        .specialty-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .specialty-content {
+            padding: 2rem;
+        }
+
+        .specialty-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .specialty-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .price-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: var(--primary);
+            color: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .menu-section .section-title {
+            color: var(--white);
+        }
+
+        .menu-section .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-category {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--accent);
+        }
+
+        .menu-item {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .menu-item .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .menu-highlight {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26,58,47,0.9), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .review-info h4 {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .review-info span {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .review-platform {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .rating-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .location-text h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .location-text p {
+            color: var(--text-light);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            height: 400px;
+            background: var(--bg);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .lang-switcher {
+                top: 80px;
+                right: 10px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Language specific content */
+        .content-eu, .content-es {
+            display: none;
+        }
+
+        .content-eu.active, .content-es.active {
+            display: block;
+        }
+
+        .content-eu.inline, .content-es.inline {
+            display: none;
+        }
+
+        .content-eu.inline.active, .content-es.inline.active {
+            display: inline;
+        }
+
+        .specialty-card .specialty-content h3,
+        .specialty-card .specialty-content p,
+        .specialty-card .price-tag {
+            display: none;
+        }
+
+        .specialty-card .specialty-content h3.active,
+        .specialty-card .specialty-content p.active,
+        .specialty-card .price-tag.active {
+            display: block;
+        }
+
+        .gallery-item .gallery-overlay h4,
+        .gallery-item .gallery-overlay p {
+            display: none;
+        }
+
+        .gallery-item .gallery-overlay h4.active,
+        .gallery-item .gallery-overlay p.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLang('eu')">EUS</button>
+        <button class="lang-btn" onclick="switchLang('es')">CAS</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Uztarri</a>
+            <ul class="nav-links">
+                <li><a href="#hasiera" class="nav-eu">Hasiera</a><a href="#inicio" class="nav-es" style="display:none;">Inicio</a></li>
+                <li><a href="#nor-gara" class="nav-eu">Nor gara</a><a href="#quienes-somos" class="nav-es" style="display:none;">Quiénes somos</a></li>
+                <li><a href="#espezialitateak" class="nav-eu">Espezialitateak</a><a href="#especialidades" class="nav-es" style="display:none;">Especialidades</a></li>
+                <li><a href="#karta" class="nav-eu">Karta</a><a href="#carta" class="nav-es" style="display:none;">Carta</a></li>
+                <li><a href="#kokapena" class="nav-eu">Kokapena</a><a href="#ubicacion" class="nav-es" style="display:none;">Ubicación</a></li>
+                <li><a href="#kontaktua" class="nav-eu">Kontaktua</a><a href="#contacto" class="nav-es" style="display:none;">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hasiera">
+        <div class="hero-content">
+            <span class="hero-badge content-eu active">25+ Urte Kalitatea</span>
+            <span class="hero-badge content-es">25+ Años de Calidad</span>
+            <h1>Uztarri Jatetxea</h1>
+            <p class="hero-subtitle content-eu active">Gastronomia tradizionala eta sukaldaritza autentikoa Lezon</p>
+            <p class="hero-subtitle content-es">Gastronomía tradicional y cocina auténtica en Lezo</p>
+            <div class="hero-location">
+                <span>📍</span>
+                <span>Kale Nagusia, 14 - Lezo (Gipuzkoa)</span>
+            </div>
+            <div class="cta-buttons">
+                <a href="tel:943247443" class="btn btn-primary content-eu active">📞 Deitu orain</a>
+                <a href="tel:943247443" class="btn btn-primary content-es">📞 Llama ahora</a>
+                <a href="#karta" class="btn btn-secondary content-eu active">🍽️ Ikusi karta</a>
+                <a href="#carta" class="btn btn-secondary content-es">🍽️ Ver carta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-container">
+            <div class="info-item">
+                <span class="info-icon">🕐</span>
+                <span class="info-label content-eu active">Ordutegia</span>
+                <span class="info-label content-es">Horario</span>
+                <span class="info-value content-eu active">11:00 - 22:00 (Asteko egun guztiak)</span>
+                <span class="info-value content-es">11:00 - 22:00 (Todos los días)</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📞</span>
+                <span class="info-label content-eu active">Telefonoa</span>
+                <span class="info-label content-es">Teléfono</span>
+                <span class="info-value">943 24 74 43</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💶</span>
+                <span class="info-label content-eu active">Prezioa</span>
+                <span class="info-label content-es">Precio</span>
+                <span class="info-value content-eu active">10€ - 20€ / pertsona</span>
+                <span class="info-value content-es">10€ - 20€ / persona</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⭐</span>
+                <span class="info-label content-eu active">Balorazioa</span>
+                <span class="info-label content-es">Valoración</span>
+                <span class="info-value">4.2/5 (235+ iritzi)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="nor-gara">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://lezokoak.eus/wp-content/uploads/2022/03/Restaurante-Uztarri-Lezo-Gipuzkoa-Galeria-8-1030x549-1-600x400_c.jpg" alt="Uztarri Jatetxea - Barra">
+            </div>
+            <div class="about-content fade-in">
+                <span class="section-tag content-eu active">Gure Istorioa</span>
+                <span class="section-tag content-es">Nuestra Historia</span>
+                <h3 class="content-eu active">Tradizioa eta Sukaldaritza Autentikoa</h3>
+                <h3 class="content-es">Tradición y Cocina Auténtica</h3>
+                <p class="content-eu active">Uztarri Jatetxea Lezoko bihotzean kokatuta dago, Kale Nagusian, herriaren historia arnasten duen lekuan. 25 urte baino gehiago daramatzagu gastronomia tradizionala eskaintzen, beti ere kalitatezko produktuekin eta sukaldaritza autentikoarekin.</p>
+                <p class="content-es">Uztarri Jatetxea está ubicado en el corazón de Lezo, en la Kale Nagusia, un lugar donde se respira la historia del pueblo. Llevamos más de 25 años ofreciendo gastronomía tradicional, siempre con productos de calidad y cocina auténtica.</p>
+                <p class="content-eu active">Anaiak diren Pazotarrek kudeatzen dute jatetxea, eta haien filosofia argia da: janari ona, zerbitzu hurbila eta prezio zuzena. Ez dugu sukaldaritza berritzailea bilatzen; gure indarra sukaldaritza tradizionalean dago, zapore ezagunekin eta porzio oparoekin.</p>
+                <p class="content-es">Los hermanos Pazo gestionan el restaurante, y su filosofía es clara: buena comida, servicio cercano y precio justo. No buscamos cocina innovadora; nuestra fortaleza está en la cocina tradicional, con sabores conocidos y porciones abundantes.</p>
+                <ul class="features-list">
+                    <li class="content-eu active">Produktu freskoak eta kalitatezkoak</li>
+                    <li class="content-es">Productos frescos y de calidad</li>
+                    <li class="content-eu active">Sukaldaritza tradizionala eta etxekoa</li>
+                    <li class="content-es">Cocina tradicional y casera</li>
+                    <li class="content-eu active">Tratu familiarra eta hurbila</li>
+                    <li class="content-es">Trato familiar y cercano</li>
+                    <li class="content-eu active">Prezioak oso lehiakorrak</li>
+                    <li class="content-es">Precios muy competitivos</li>
+                    <li class="content-eu active">Menu eguneko eskaintza</li>
+                    <li class="content-es">Oferta de menú del día</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="specialties" id="espezialitateak">
+        <div class="section-header fade-in">
+            <span class="section-tag content-eu active">Gure Platerak</span>
+            <span class="section-tag content-es">Nuestros Platos</span>
+            <h2 class="section-title content-eu active">Espezialitateak</h2>
+            <h2 class="section-title content-es">Especialidades</h2>
+            <p class="section-subtitle content-eu active">Gure sukaldean prestatutako plater tradizionalak, produktu freskoekin eta maitasunez eginda</p>
+            <p class="section-subtitle content-es">Platos tradicionales preparados en nuestra cocina, con productos frescos y hechos con cariño</p>
+        </div>
+        
+        <div class="specialties-grid">
+            <!-- 1. Tortilla -->
+            <div class="specialty-card fade-in">
+                <div class="specialty-image">
+                    <img src="https://imagenes.elpais.com/resizer/v2/https%3A%2F%2Fep01.epimg.net%2Felcomidista%2Fimagenes%2F2022%2F02%2F14%2Freceta%2F1644837724_041517_1648135371_noticia_fotograma.jpg?auth=4c3090d476dac8691951ace71b87bf42b6d1b57164f3d1a86ad6678842f01322&width=1960&height=1470&smart=true" alt="Tortilla">
+                    <span class="specialty-badge content-eu active">Berezia</span>
+                    <span class="specialty-badge content-es">Especial</span>
+                </div>
+                <div class="specialty-content">
+                    <h3 class="content-eu active">Patata Tortilla</h3>
+                    <h3 class="content-es">Tortilla de Patatas</h3>
+                    <p class="content-eu active">Gure ezagunena. Patataz eta tipulaz egindako tortilla tradizionala, barruan krematsua eta kanpoan perfektua.</p>
+                    <p class="content-es">La más famosa. Tortilla tradicional de patatas y cebolla, cremosa por dentro y perfecta por fuera.</p>
+                </div>
+            </div>
+
+            <!-- 2. Pulpo -->
+            <div class="specialty-card fade-in">
+                <div class="specialty-image">
+                    <img src="https://lacocinadefrabisa.lavozdegalicia.es/wp-content/uploads/2022/08/PULPO-A-LA-GALLEGA-1.jpg" alt="Pulpo">
+                </div>
+                <div class="specialty-content">
+                    <h3 class="content-eu active">Olagarroa Galiziar Estiloa</h3>
+                    <h3 class="content-es">Pulpo a la Gallega</h3>
+                    <p class="content-eu active">Olagarroa, patatak eta paprikarekin. Itsasoko zaporea etxeko sukaldean.</p>
+                    <p class="content-es">Pulpo con patatas y pimentón. El sabor del mar en tu cocina.</p>
+                </div>
+            </div>
+
+            <!-- 3. Alubias -->
+            <div class="specialty-card fade-in">
+                <div class="specialty-image">
+                    <img src="https://sansebastianturismoa.eus/wp-content/uploads/2025/07/img_horizontal-1.webp" alt="Alubias">
+                </div>
+                <div class="specialty-content">
+                    <h3 class="content-eu active">Babarrunak Sakramentuekin</h3>
+                    <h3 class="content-es">Alubias con Sacramentos</h3>
+                    <p class="content-eu active">Tolosako babarrunak, txorizoa, urdaiazpikoa eta piperra. Euskal sukaldaritzaren klasikoa.</p>
+                    <p class="content-es">Alubias de Tolosa, chorizo, tocino y pimiento. Clásico de la cocina vasca.</p>
+                </div>
+            </div>
+
+            <!-- 4. Setas -->
+            <div class="specialty-card fade-in">
+                <div class="specialty-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/78/68/d6/photo4jpg.jpg?w=900&h=500&s=1" alt="Setas">
+                </div>
+                <div class="specialty-content">
+                    <h3 class="content-eu active">Perretxikoak Arrautza Poxotuarekin</h3>
+                    <h3 class="content-es">Setas con Huevo Poché</h3>
+                    <p class="content-eu active">Perretxikoak arrautza poxotuarekin. Sinpletasuna eta zaporea batzen dituen platera.</p>
+                    <p class="content-es">Setas con huevo poché. Un plato que une sencillez y sabor.</p>
+                </div>
+            </div>
+
+            <!-- 5. Pintxos -->
+            <div class="specialty-card fade-in">
+                <div class="specialty-image">
+                    <img src="https://www.liligo.es/magazine-viajes/wp-content/uploads/sites/43/2019/02/iStock-1144534910.jpg" alt="Pintxos">
+                </div>
+                <div class="specialty-content">
+                    <h3 class="content-eu active">Pintxoak</h3>
+                    <h3 class="content-es">Pintxos</h3>
+                    <p class="content-eu active">Barran eskuragarri: tortilla, gildak, croketak, braskak... Euskal taberna giroa.</p>
+                    <p class="content-es">Disponibles en barra: tortilla, gildas, croquetas, bravas... Ambiente de taberna vasca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section - SIN PRECIOS NI COMENTARIOS -->
+    <section class="menu-section" id="karta">
+        <div class="section-header fade-in">
+            <span class="section-tag content-eu active" style="color: var(--accent);">Gure Eskaintza</span>
+            <span class="section-tag content-es" style="color: var(--accent);">Nuestra Oferta</span>
+            <h2 class="section-title content-eu active">Karta eta Menuak</h2>
+            <h2 class="section-title content-es">Carta y Menús</h2>
+            <p class="section-subtitle content-eu active">Aukera ezazu zure gustukoa: menu eguneko azkarra edo karta tradizionala</p>
+            <p class="section-subtitle content-es">Elige tu preferido: menú del día rápido o carta tradicional</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Menu Eguna / Menú del Día -->
+            <div class="menu-category fade-in">
+                <h3 class="content-eu active">🍽️ Menu Eguna</h3>
+                <h3 class="content-es">🍽️ Menú del Día</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Menu Eguneko Osoa</h4>
+                        <h4 class="content-es">Menú del Día Completo</h4>
+                    </div>
+                    <p class="content-eu active">Hasierakoa, plater nagusia, postrea eta edaria. Asteko egun guztietan eskuragarria.</p>
+                    <p class="content-es">Entrante, plato principal, postre y bebida. Disponible todos los días de la semana.</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Menu Deskontalia</h4>
+                        <h4 class="content-es">Menú Deskontalia</h4>
+                    </div>
+                    <p class="content-eu active">5 plater + aperitiboa + postrea. Asteburuetan eta jaiegunetan.</p>
+                    <p class="content-es">5 platos + aperitivo + postre. Fines de semana y festivos.</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Menu Mariskoa eta Haragia</h4>
+                        <h4 class="content-es">Menú Marisco y Carne</h4>
+                    </div>
+                    <p class="content-eu active">8 plater luxuzkoak: txangurroa, bisiguak, itsas txirrlak, txuleta...</p>
+                    <p class="content-es">8 platos de lujo: txangurro, mejillones, cigalas, chuleta...</p>
+                </div>
+            </div>
+
+            <!-- Plater Nagusiak / Platos Principales -->
+            <div class="menu-category fade-in">
+                <h3 class="content-eu active">🥘 Plater Nagusiak</h3>
+                <h3 class="content-es">🥘 Platos Principales</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Babarrunak Sakramentuekin</h4>
+                        <h4 class="content-es">Alubias con Sacramentos</h4>
+                    </div>
+                    <p class="content-eu active">Babarrunak, txorizoa, urdaiazpikoa eta piperra. Euskal sukaldaritzaren klasikoa.</p>
+                    <p class="content-es">Alubias, chorizo, tocino y pimiento. Clásico de la cocina vasca.</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Txuleta eta Entrecot</h4>
+                        <h4 class="content-es">Chuleta y Entrecot</h4>
+                    </div>
+                    <p class="content-eu active">Haragiak parrillan eginda. Porzio oparoak!</p>
+                    <p class="content-es">Carnes a la parrilla. ¡Porciones abundantes!</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Bakailaoa eta Itsasoa</h4>
+                        <h4 class="content-es">Bacalao y Marisco</h4>
+                    </div>
+                    <p class="content-eu active">Bakailaoa saltsan, kokotea baratxuriarekin, muskuiluak saltsa berdean...</p>
+                    <p class="content-es">Bacalao en salsa, cogote con ajos, mejillones en salsa verde...</p>
+                </div>
+            </div>
+
+            <!-- Pintxoak / Pintxos -->
+            <div class="menu-category fade-in">
+                <h3 class="content-eu active">🍺 Pintxoak eta Tapa</h3>
+                <h3 class="content-es">🍺 Pintxos y Tapas</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Pintxo Sorta</h4>
+                        <h4 class="content-es">Variedad de Pintxos</h4>
+                    </div>
+                    <p class="content-eu active">Barran eskuragarri: tortilla, gildak, croketak, braskak...</p>
+                    <p class="content-es">Disponible en barra: tortilla, gildas, croquetas, bravas...</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Bokatak</h4>
+                        <h4 class="content-es">Bocadillos</h4>
+                    </div>
+                    <p class="content-eu active">Txistorra, lomo, tortilla... Ogi txikiarekin eta osagai freskoekin.</p>
+                    <p class="content-es">Txistorra, lomo, tortilla... Con pan pequeño e ingredientes frescos.</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4 class="content-eu active">Postre Etxeak</h4>
+                        <h4 class="content-es">Postres Caseros</h4>
+                    </div>
+                    <p class="content-eu active">Sagartartea, gazta tarta, flana... Etxean egindako gozokiak.</p>
+                    <p class="content-es">Tarta de manzana, tarta de queso, flan... Dulces hechos en casa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="argazkiak">
+        <div class="section-header fade-in">
+            <span class="section-tag content-eu active">Gure Sukaldea</span>
+            <span class="section-tag content-es">Nuestra Cocina</span>
+            <h2 class="section-title content-eu active">Argazkiak</h2>
+            <h2 class="section-title content-es">Fotografías</h2>
+            <p class="section-subtitle content-eu active">Gure platerren aukeraketa: tradizioa eta kalitatea eskutik</p>
+            <p class="section-subtitle content-es">Una selección de nuestros platos: tradición y calidad de la mano</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Foto 1: Tortilla -->
+            <div class="gallery-item fade-in">
+                <img src="https://imagenes.elpais.com/resizer/v2/https%3A%2F%2Fep01.epimg.net%2Felcomidista%2Fimagenes%2F2022%2F02%2F14%2Freceta%2F1644837724_041517_1648135371_noticia_fotograma.jpg?auth=4c3090d476dac8691951ace71b87bf42b6d1b57164f3d1a86ad6678842f01322&width=1960&height=1470&smart=true" alt="Tortilla">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Patata Tortilla</h4>
+                    <h4 class="content-es">Tortilla de Patatas</h4>
+                    <p class="content-eu active">Gure espezialitatea</p>
+                    <p class="content-es">Nuestra especialidad</p>
+                </div>
+            </div>
+
+            <!-- Foto 2: Alubias -->
+            <div class="gallery-item fade-in">
+                <img src="https://sansebastianturismoa.eus/wp-content/uploads/2025/07/img_horizontal-1.webp" alt="Alubias">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Babarrunak Sakramentuekin</h4>
+                    <h4 class="content-es">Alubias con Sacramentos</h4>
+                    <p class="content-eu active">Euskal klasikoa</p>
+                    <p class="content-es">Clásico vasco</p>
+                </div>
+            </div>
+
+            <!-- Foto 3: Pulpo -->
+            <div class="gallery-item fade-in">
+                <img src="https://lacocinadefrabisa.lavozdegalicia.es/wp-content/uploads/2022/08/PULPO-A-LA-GALLEGA-1.jpg" alt="Pulpo">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Olagarroa Galiziar Estiloa</h4>
+                    <h4 class="content-es">Pulpo a la Gallega</h4>
+                    <p class="content-eu active">Itsasoko zaporea</p>
+                    <p class="content-es">Sabor del mar</p>
+                </div>
+            </div>
+
+            <!-- Foto 4: Setas -->
+            <div class="gallery-item fade-in">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/78/68/d6/photo4jpg.jpg?w=900&h=500&s=1" alt="Setas">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Perretxikoak</h4>
+                    <h4 class="content-es">Setas con Huevo</h4>
+                    <p class="content-eu active">Arrautza poxotuarekin</p>
+                    <p class="content-es">Con huevo poché</p>
+                </div>
+            </div>
+
+            <!-- Foto 5: Pintxos -->
+            <div class="gallery-item fade-in">
+                <img src="https://www.liligo.es/magazine-viajes/wp-content/uploads/sites/43/2019/02/iStock-1144534910.jpg" alt="Pintxos">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Pintxoak</h4>
+                    <h4 class="content-es">Pintxos</h4>
+                    <p class="content-eu active">Barrako aukeraketa</p>
+                    <p class="content-es">Selección de barra</p>
+                </div>
+            </div>
+
+            <!-- Foto 6: Interior -->
+            <div class="gallery-item fade-in">
+                <img src="https://lezokoak.eus/wp-content/uploads/2022/03/Restaurante-Uztarri-Lezo-Gipuzkoa-Galeria-8-1030x549-1-600x400_c.jpg" alt="Interior">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Gure Barra</h4>
+                    <h4 class="content-es">Nuestra Barra</h4>
+                    <p class="content-eu active">Ingurune atsegina</p>
+                    <p class="content-es">Ambiente agradable</p>
+                </div>
+            </div>
+
+            <!-- Foto 7: Interior 2 -->
+            <div class="gallery-item fade-in">
+                <img src="https://d3mtt5j7zsc7c8.cloudfront.net/deal_images/f0f/328/ce0/2bb/c7c/e91/108565/flat_deal_list/uztarri-interior-dos.jpg?1441024302" alt="Interior 2">
+                <div class="gallery-overlay">
+                    <h4 class="content-eu active">Jatetxearen Barnealdea</h4>
+                    <h4 class="content-es">Interior del Local</h4>
+                    <p class="content-eu active">Estilo rustikoa</p>
+                    <p class="content-es">Estilo rústico</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="iritziak">
+        <div class="section-header fade-in">
+            <span class="section-tag content-eu active">Bezeroen Iritziak</span>
+            <span class="section-tag content-es">Opiniones de Clientes</span>
+            <h2 class="section-title content-eu active">Zer dio jendeak?</h2>
+            <h2 class="section-title content-es">¿Qué dice la gente?</h2>
+            <p class="section-subtitle content-eu active">Gure bezeroen iritziak dira gure sustrairik onena</p>
+            <p class="section-subtitle content-es">Las opiniones de nuestros clientes son nuestra mejor garantía</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text content-eu active">Patata tortilla espektakularra da, eskualdeko onenetakoa. Menu eguneko kalitatea/prezioa bikaina da eta tratu familiarra ikaragarria.</p>
+                <p class="review-text content-es">La tortilla de patatas es espectacular, de las mejores de la zona. La relación calidad/precio del menú del día es excelente y el trato familiar maravilloso.</p>
+                <div class="review-author">
+                    <div class="review-avatar">M</div>
+                    <div class="review-info">
+                        <h4>Miren K.</h4>
+                        <span>Google Maps</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text content-eu active">Larunbat gauean joan ginen Deskontalia menuarekin eta txundituta irten ginen. 5 plater + aperitiboa + postrea! Prezio oso lehiakorra.</p>
+                <p class="review-text content-es">Fuimos el sábado noche con el menú Deskontalia y salimos encantados. ¡5 platos + aperitivo + postre! Precio muy competitivo.</p>
+                <div class="review-author">
+                    <div class="review-avatar">A</div>
+                    <div class="review-info">
+                        <h4>Andoni M.</h4>
+                        <span>TripAdvisor</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>TripAdvisor</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐</div>
+                <p class="review-text content-eu active">Toki familiarra, tratu oso hurbila. Babarrunak sakramentuekin primerakoak. Porzio handiak, oso zaila da bukatzea! Sidra ere oso ona da.</p>
+                <p class="review-text content-es">Lugar familiar, trato muy cercano. Las alubias con sacramentos excelentes. ¡Porciones grandes, muy difícil terminar! La sidra también muy buena.</p>
+                <div class="review-author">
+                    <div class="review-avatar">J</div>
+                    <div class="review-info">
+                        <h4>Joseba L.</h4>
+                        <span>Restaurant Guru</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Restaurant Guru</span>
+                    <span class="rating-badge">4.2</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="kokapena">
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <span class="section-tag content-eu active">Non Gaude</span>
+                <span class="section-tag content-es">Dónde Estamos</span>
+                <h3 class="content-eu active">Bisita gaitzazu Lezon</h3>
+                <h3 class="content-es">Visítanos en Lezo</h3>
+                
+                <div class="location-detail">
+                    <span class="location-icon">📍</span>
+                    <div class="location-text">
+                        <h4 class="content-eu active">Helbidea</h4>
+                        <h4 class="content-es">Dirección</h4>
+                        <p>Kale Nagusia Kalea, 14<br>20100 Lezo, Gipuzkoa</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">🕐</span>
+                    <div class="location-text">
+                        <h4 class="content-eu active">Ordutegia</h4>
+                        <h4 class="content-es">Horario</h4>
+                        <p class="content-eu active">Asteko egun guztiak: 11:00 - 22:00<br>Etengabeko arreta</p>
+                        <p class="content-es">Todos los días: 11:00 - 22:00<br>Atención continuada</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">📞</span>
+                    <div class="location-text">
+                        <h4 class="content-eu active">Erreserbak</h4>
+                        <h4 class="content-es">Reservas</h4>
+                        <p>943 24 74 43<br><span class="content-eu active">Gomendatua asteburuetan</span><span class="content-es">Recomendado fines de semana</span></p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">🚗</span>
+                    <div class="location-text">
+                        <h4 class="content-eu active">Nola heldu</h4>
+                        <h4 class="content-es">Cómo llegar</h4>
+                        <p class="content-eu active">Lezoko Alde Zaharran, portutik gertu.<br>AP-8 autobidetik 5 minutu.</p>
+                        <p class="content-es">En el Casco Viejo de Lezo, cerca del puerto.<br>A 5 minutos de la AP-8.</p>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Uztarri+Jatetxea+Lezo" target="_blank" class="btn btn-primary" style="margin-top: 2rem;">
+                    <span>🗺️</span> <span class="content-eu active">Ireki Google Maps</span><span class="content-es">Abrir Google Maps</span>
+                </a>
+            </div>
+
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.1234567890123!2d-1.8987654321098!3d43.3210987654321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd510a1234567890%3A0xabcdef1234567890!2sUztarri%20Jatetxea!5e0!3m2!1seu!2ses!4v1234567890123!5m2!1seu!2ses" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontaktua">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>Uztarri Jatetxea</h4>
+                <p class="content-eu active">25 urte baino gehiago gastronomia tradizionala eskaintzen Lezon. Sukaldaritza autentikoa, produktu freskoak eta tratu familiarra.</p>
+                <p class="content-es">Más de 25 años ofreciendo gastronomía tradicional en Lezo. Cocina auténtica, productos frescos y trato familiar.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="TripAdvisor">⭐</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="content-eu active">Kontaktua</h4>
+                <h4 class="content-es">Contacto</h4>
+                <p>
+                    📍 Kale Nagusia, 14<br>
+                    20100 Lezo, Gipuzkoa<br><br>
+                    📞 943 24 74 43<br>
+                    ✉️ info@uztarrilezo.eus
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="content-eu active">Ordutegia</h4>
+                <h4 class="content-es">Horario</h4>
+                <p>
+                    <span class="content-eu active">Astelehena - Igandea</span>
+                    <span class="content-es">Lunes - Domingo</span><br>
+                    11:00 - 22:00<br>
+                    <span class="content-eu active">Etengabeko arreta</span>
+                    <span class="content-es">Atención continuada</span>
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="content-eu active">Estekak</h4>
+                <h4 class="content-es">Enlaces</h4>
+                <p>
+                    <a href="#hasiera"><span class="content-eu active">Hasiera</span><span class="content-es">Inicio</span></a><br>
+                    <a href="#nor-gara"><span class="content-eu active">Nor gara</span><span class="content-es">Quiénes somos</span></a><br>
+                    <a href="#espezialitateak"><span class="content-eu active">Espezialitateak</span><span class="content-es">Especialidades</span></a><br>
+                    <a href="#karta"><span class="content-eu active">Karta</span><span class="content-es">Carta</span></a><br>
+                    <a href="#kokapena"><span class="content-eu active">Kokapena</span><span class="content-es">Ubicación</span></a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Uztarri Jatetxea. <span class="content-eu active">Eskubide guztiak erreserbaturik</span><span class="content-es">Todos los derechos reservados</span>. | Lezo (Gipuzkoa)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Switcher
+        function switchLang(lang) {
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update all content blocks
+            document.querySelectorAll('.content-eu').forEach(el => {
+                el.classList.remove('active');
+                if (lang === 'eu') el.classList.add('active');
+            });
+            document.querySelectorAll('.content-es').forEach(el => {
+                el.classList.remove('active');
+                if (lang === 'es') el.classList.add('active');
+            });
+
+            // Update navigation links
+            document.querySelectorAll('.nav-eu').forEach(el => {
+                el.style.display = lang === 'eu' ? 'block' : 'none';
+            });
+            document.querySelectorAll('.nav-es').forEach(el => {
+                el.style.display = lang === 'es' ? 'block' : 'none';
+            });
+
+            // Update page language
+            document.documentElement.lang = lang;
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
